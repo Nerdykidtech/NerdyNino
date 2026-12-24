@@ -136,9 +136,10 @@ After that, every boot is just:
 - **Autoload** — after the chain succeeds the page fetches
   `http://127.0.0.1:9021/data/nerdynino/pldmgr_v0.6.6.elf?pipe=0`; elfldr reads the local
   file and spawns it (the same trick Dump Forge uses), then the page waits for `:8084`.
-- **Optional HydraPS5** — the standalone HydraPS5 payload (`hydraps5.elf`) is looked up as a
+- **HydraPS5 autoload** — the standalone HydraPS5 payload (`hydraps5.elf`) is looked up as a
   best-effort candidate in `/data/nerdynino/hydraps5.elf`, `/data/hydraps5/hydraps5.elf`,
-  `/data/pldmgr/payloads/local/hydraps5/hydraps5.elf`.
+  `/data/pldmgr/payloads/local/hydraps5/hydraps5.elf` — one tile launch brings up
+  **Payload Manager (:8084) + HydraPS5 (:8090)**.
 
 ---
 

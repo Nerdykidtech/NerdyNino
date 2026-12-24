@@ -16,7 +16,9 @@ no DNS hijack and no network server** in the path.
 > shut down and the tile URL opened directly, the AppCache page loaded, the ElNino chain
 > ran (its `ALREADY_JAILBROKEN|secflags-preset` short-circuit — the console was still
 > jailbroken), and the page fetched `127.0.0.1:9021/data/nerdynino/pldmgr_v0.6.6.elf` →
-> Payload Manager was respawned from `/data` (pldmgr PID 148→156). **Still unobserved: a
+> Payload Manager was respawned from `/data` (pldmgr PID 148→156). HydraPS5 was then
+> uploaded into pldmgr's storage and its optional autoload verified too (pldmgr 156→162,
+> hydra PID 163 serving `:8090`, its beacons `00-start … 04-tile-ok`). **Still unobserved: a
 > cold boot** (fresh `security_flags`, no elfldr) → launch tile → kernel patch + elfldr
 > start → autoload; that needs a reboot from someone at the console. See
 > [“Hardware evidence”](#hardware-evidence-2026-12-24). Other ElNino firmwares are supported
@@ -201,11 +203,23 @@ disk; “Error spawning” is logged and skipped. Only `/data/nerdynino/pldmgr_v
 is required. (If Hydra is uploaded via pldmgr and its own autoload list is also enabled
 you can get two spawns; use one mechanism or the other.)
 
-HydraPS5 is standalone (`payloads/hydraps5.elf`, 30,136,040 B) and installs its own
-`HYDR00001` tile when it runs. It has no self-copy step, so it must already be at one of
-the paths above. Payload Manager’s web UI has **Upload ELF Payload** (pldmgr v0.6.6 stores
-uploads under `/data/pldmgr/payloads/local/<key>/`), which is how candidate 4 can be
-populated; alternatively use any file manager payload.
+HydraPS5 is standalone (`payloads/hydraps5.elf`, 30,136,584 B, sha256 `dd3438bd…`) and
+installs its own `HYDR00001` tile when it runs. It has no self-copy step. The simplest
+staging path (used and verified here) is uploading it into Payload Manager's storage — the
+UI's **Upload ELF Payload**, or the same route from a shell:
+
+```sh
+curl -X POST -H 'X-PLDMGR-Request: 1' --data-binary @payloads/hydraps5.elf \
+  'http://<PS5-IP>:8084/manage:upload?filename=hydraps5.elf&mode=new'
+```
+
+That stores it at **`/data/pldmgr/payloads/local/hydraps5/hydraps5.elf`** (= candidate 4;
+`GET /list_payloads` shows the real slot; it survives reboot). It can also be dropped at
+`/data/hydraps5/hydraps5.elf` or `/data/nerdynino/hydraps5.elf` by any file manager.
+Verified on 14.40: after upload, the cached page (18181 closed) → chain → pldmgr
+(PID 156→162) → optional candidate 4 → Hydra (PID 163, HTTP 200 on `:8090`, hydra beacons
+`00-start … 04-tile-ok`), with `HYDR00001` present. It is staged on this console now, so
+the post-reboot flow should start both Payload Manager and HydraPS5.
 
 ---
 
@@ -339,6 +353,15 @@ at the tile URL with `sceSystemServiceLaunchWebBrowser`. Observed:
   **148→156** at 17:02:18 (~25 s after opening the cached page) — so the final artifact
   really does load from AppCache and autoload Payload Manager from `/data`. (An earlier
   run before `NETWORK: *` behaved exactly as “chain ok, autoload fail”; see runs 5–9.)
+
+**Optional Hydra autoload (17:05–17:07 UTC).** HydraPS5 was uploaded into pldmgr's slot
+(`/data/pldmgr/payloads/local/hydraps5/hydraps5.elf`, candidate 4) via
+`POST /manage:upload?filename=hydraps5.elf&mode=new` with `X-PLDMGR-Request: 1`; the
+running hydra was then killed and the cached page opened again with 18181 closed. Result:
+pldmgr PID 156→162, `:8090` went 200 and a new hydra PID 163 started; hydra's own beacons
+`00-start → 01-logged → 02-listening → 03-tile-start → 04-tile-ok` appeared at 17:06:17,
+and `/user/app/HYDR00001/sce_sys/{param.json,icon0.png}` exist. So after the reboot the
+cached page should autoload **both** Payload Manager (`:8084`) and HydraPS5 (`:8090`).
 
 **Still unobserved on hardware — the cold-boot run.** All of the above used the chain's
 `ALREADY_JAILBROKEN|secflags-preset` short-circuit (the console had been jailbroken
@@ -479,9 +502,12 @@ placeholders resolve; installer gate includes exactly the ElNino list and the ol
   page shows the restart banner). Running the tile again in the same boot should hit the
   chain's `ALREADY_JAILBROKEN|secflags-preset` short-circuit and then simply re-trigger
   the autoload.
-- **HydraPS5 autoload is optional** and untested by me. hydraps5.elf is 30 MB and is
-  *not* embedded in the installer; put it at one of the candidate paths. If it is started
-  twice (our candidate + pldmgr's own autoload), only one can bind :8090.
+- **HydraPS5 autoload is optional but now staged and verified**: it sits at
+  `/data/pldmgr/payloads/local/hydraps5/hydraps5.elf` (uploaded via pldmgr; 30 MB, *not*
+  embedded in the installer). On reboot the cached page starts it from that slot after
+  Payload Manager. If pldmgr's own autoload list also includes Hydra you could get two
+  spawns; only one can bind `:8090`. Old duplicate hydra processes from testing may linger
+  harmlessly (they don't hold the port).
 - Payload Manager v0.6.6 itself is itsPLK's; its UI/upload/autoload are unchanged.
 - `hb.js` is a no-op stub; the original site had no hb.js either (the chain does
   `new Worker('/hb.js')` inside a try/catch). Listing it in AppCache keeps that request
