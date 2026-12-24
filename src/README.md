@@ -18,7 +18,7 @@ no DNS hijack and no network server** in the path.
 > jailbroken), and the page fetched `127.0.0.1:9021/data/nerdynino/pldmgr_v0.6.6.elf` →
 > Payload Manager was respawned from `/data` (pldmgr PID 148→156). HydraPS5 was then
 > uploaded into pldmgr's storage and its optional autoload verified too (pldmgr 156→162,
-> hydra PID 163 serving `:8090`, its beacons `00-start … 04-tile-ok`). **Still unobserved: a
+> hydra live on `:8090`, its beacons `00-start … 04-tile-ok`). **Still unobserved: a
 > cold boot** (fresh `security_flags`, no elfldr) → launch tile → kernel patch + elfldr
 > start → autoload; that needs a reboot from someone at the console. See
 > [“Hardware evidence”](#hardware-evidence-2026-12-24). Other ElNino firmwares are supported
@@ -203,7 +203,7 @@ disk; “Error spawning” is logged and skipped. Only `/data/nerdynino/pldmgr_v
 is required. (If Hydra is uploaded via pldmgr and its own autoload list is also enabled
 you can get two spawns; use one mechanism or the other.)
 
-HydraPS5 is standalone (`payloads/hydraps5.elf`, 30,136,584 B, sha256 `48175fe8…`) and
+HydraPS5 is standalone (`payloads/hydraps5.elf`, 30,136,584 B, sha256 `48175fe8…`; an earlier build was `dd3438bd…`, only the embedded README changed) and
 installs its own `HYDR00001` tile when it runs. It has no self-copy step. The simplest
 staging path (used and verified here) is uploading it into Payload Manager's storage — the
 UI's **Upload ELF Payload**, or the same route from a shell:
@@ -362,6 +362,11 @@ pldmgr PID 156→162, `:8090` went 200 and a new hydra PID 163 started; hydra's 
 `00-start → 01-logged → 02-listening → 03-tile-start → 04-tile-ok` appeared at 17:06:17,
 and `/user/app/HYDR00001/sce_sys/{param.json,icon0.png}` exist. So after the reboot the
 cached page should autoload **both** Payload Manager (`:8084`) and HydraPS5 (`:8090`).
+Hydra-pkg later rebuilt hydraps5.elf with only README text changed (sha256 `48175fe8…`,
+same 30,136,584 B) and replaced the pldmgr slot at the same path; it was re-verified by a
+direct elfldr spawn of the slot path (hydra PID 165, `:8090` 200, beacons
+`00-start … 04-tile-ok`, tile “files up to date and already registered”), not again through
+the cached page — the candidate list/path is unchanged.
 
 **Still unobserved on hardware — the cold-boot run.** All of the above used the chain's
 `ALREADY_JAILBROKEN|secflags-preset` short-circuit (the console had been jailbroken
