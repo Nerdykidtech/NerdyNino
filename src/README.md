@@ -203,7 +203,7 @@ disk; “Error spawning” is logged and skipped. Only `/data/nerdynino/pldmgr_v
 is required. (If Hydra is uploaded via pldmgr and its own autoload list is also enabled
 you can get two spawns; use one mechanism or the other.)
 
-HydraPS5 is standalone (`payloads/hydraps5.elf`, 30,136,584 B, sha256 `dd3438bd…`) and
+HydraPS5 is standalone (`payloads/hydraps5.elf`, 30,136,584 B, sha256 `48175fe8…`) and
 installs its own `HYDR00001` tile when it runs. It has no self-copy step. The simplest
 staging path (used and verified here) is uploading it into Payload Manager's storage — the
 UI's **Upload ELF Payload**, or the same route from a shell:
