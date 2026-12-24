@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NerdyNino v[[VERSION_PLACEHOLDER]]</title>
+<body style="background:#071522;color:#e8f3fb;font:24px sans-serif;margin:10%">
+<p id="status">Loading NerdyNino...</p>
+<script>
+(function () {
+  var version = '[[VERSION_PLACEHOLDER]]';
+  var base = '/app/[[APP_DIR_PLACEHOLDER]]/';
+  // Stable homescreen pointer. It is cached in the same AppCache entry as the
+  // versioned autoloader page. The __complete__ marker is listed LAST in
+  // cache.appcache, so seeing the right version here means the whole bundle
+  // finished caching; never start a half-downloaded exploit.
+  fetch(base + '__complete__').then(function (r) { return r.text(); }).then(function (marker) {
+    if (marker.trim() !== version) throw new Error('Cache incomplete');
+    location.replace(base + 'index.html');
+  }).catch(function () {
+    document.getElementById('status').textContent =
+      'Offline cache incomplete. Run the NerdyNino installer again from the jailbroken menu.';
+  });
+})();
+</script>
+</body>
+</html>

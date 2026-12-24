@@ -1,0 +1,11 @@
+# Build image for the NerdyNino installer ELF.
+#
+# Based on the local Leonida build image (PS5 payload SDK at
+# /opt/ps5-payload-sdk) and adds libmicrohttpd 1.0.1 built for the PS5 target
+# with the same recipe as itsPLK's ps5-webkit-remote-loader. Build with:
+#   docker build -t ps5-autoloader-sdk:arm64 -f Dockerfile.sdk .
+FROM leonida-ee-build:amd64
+RUN apt-get update -qq && apt-get install -y -qq wget ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY installer/tools/build_deps.sh /tmp/build_deps.sh
+RUN bash /tmp/build_deps.sh
