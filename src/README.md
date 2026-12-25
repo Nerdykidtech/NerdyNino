@@ -10,19 +10,73 @@ no DNS hijack and no network server** in the path.
 - Menu entry: `document/en/ps5/index.html` → PAYLOADS card → “Install NerdyNino offline autoloader tile (AUTO00001)”
 - Tile: **NerdyNino** (`AUTO00001`), deeplink `http://127.0.0.1:18181/app/index.html`
 
-> **Status (2026-12-24 23:01 UTC, final build v1.0.0 / 23:01:35, md5 `694c42a49c88b54729aee0e4993c6dc6`).**
-> Installed on the live retail 14.40 PS5: tile `AUTO00001`, `/data/nerdynino/pldmgr_v0.6.6.elf`,
-> 32-entry AppCache. The **offline path has been exercised without a reboot**: with 18181
-> shut down and the tile URL opened directly, the AppCache page loaded, the ElNino chain
-> ran (its `ALREADY_JAILBROKEN|secflags-preset` short-circuit — the console was still
-> jailbroken), and the page fetched `127.0.0.1:9021/data/nerdynino/pldmgr_v0.6.6.elf` →
-> Payload Manager was respawned from `/data` (pldmgr PID 148→156). HydraPS5 was then
-> uploaded into pldmgr's storage and its optional autoload verified too (pldmgr 156→162,
-> hydra live on `:8090`, its beacons `00-start … 04-tile-ok`). **Still unobserved: a
-> cold boot** (fresh `security_flags`, no elfldr) → launch tile → kernel patch + elfldr
-> start → autoload; that needs a reboot from someone at the console. See
+> **Status — hardware-tested build (2026-12-24 23:01 UTC, v1.0.0 / 23:01:35, 3,507,456 B,
+> md5 `694c42a49c88b54729aee0e4993c6dc6`).** Installed on the live retail 14.40 PS5: tile
+> `AUTO00001`, `/data/nerdynino/pldmgr_v0.6.6.elf`, 32-entry AppCache. The **offline path
+> has been exercised without a reboot**: with 18181 shut down and the tile URL opened
+> directly, the AppCache page loaded, the ElNino chain ran (its
+> `ALREADY_JAILBROKEN|secflags-preset` short-circuit — the console was still jailbroken),
+> and the page fetched `127.0.0.1:9021/data/nerdynino/pldmgr_v0.6.6.elf` → Payload Manager
+> was respawned from `/data` (pldmgr PID 148→156). HydraPS5 was then uploaded into pldmgr's
+> storage and its optional autoload verified too (pldmgr 156→162, hydra live on `:8090`,
+> its beacons `00-start … 04-tile-ok`). **Still unobserved: a cold boot** (fresh
+> `security_flags`, no elfldr) → launch tile → kernel patch + elfldr start → autoload; that
+> needs a reboot from someone at the console. See
 > [“Hardware evidence”](#hardware-evidence-2026-12-24). Other ElNino firmwares are supported
 > by the same code/bundle but could not be tested here.
+>
+> **Current build — UI/branding refresh (2026-12-25 03:27:08 UTC, v1.0.0, 3,687,680 B,
+> md5 `6505ae3d36c72a3fac67c8a33515c48e`, sha256
+> `bf822db57d36c4833acc2af379a55ed17e3d3011e9ad5ba6b921affedf0403dc`).** Same JS hooks,
+> routes, 32 AppCache entries and chain files as the hardware-tested build — only the
+> installer page, pointer page, cached-chain-page skin, GitHub links and tile/logo artwork
+> changed. It has **not** been re-run on a console yet: re-run the installer from the
+> jailbroken menu (the changed manifest build-time triggers AppCache `updateready` →
+> `swapCache()` → `/install`) to refresh the cached page and tile. See
+> [UI and branding screenshots](#ui-and-branding-screenshots).
+
+### UI and branding screenshots
+
+The 2026-12-25 refresh gives NerdyNino one brand across every screen: a midnight
+"aurora" theme (violet → indigo → cyan with a magenta kiss), a new gradient **N**
+monogram with an orbit comet + spark, GitHub links to
+[@NerdyKidTech](https://github.com/Nerdykidtech) and the
+[NerdyNino repo](https://github.com/Nerdykidtech/NerdyNino), and a consistent
+"ElNino offline autoloader for PS5" lockup.
+
+- `installer/page/installer.html` — split hero (brand + "what happens next") beside a
+  live install panel: status/detail, progress bar, 3-step stage row (Caching chain →
+  Installing tile → Done), auto-revealed scrolling log, and the cache-corrupt repair dialog. Every
+  ID the JS drives is unchanged (`status`, `detail`, `progress`, `progressBar`, `percent`,
+  `logContainer`, `cacheCorruptOverlay`, `repair`, `cancelRepair`, `repairTitle`,
+  `repairMessage`, `footer`); new `#steps` / `#meter` wrappers are optional/null-guarded.
+- `installer/page/pointer.html` — branded "Preparing NerdyNino…" loading screen
+  (same `__complete__` gate and redirect).
+- `installer/page/app-index.html` — a slim NerdyNino top bar (icon, wordmark, version,
+  GitHub) and footer around ElNino's untouched console; palette/typography overrides
+  only — `styles.css` and `src/main.js` are byte-identical to the hardware-tested build.
+- `installer/assets/icon.svg` → `icon0.png` (512×512 PS5 tile) and `logo.png`
+  (256×256); the old flask is gone. The page artwork is embedded in the installer ELF
+  (`file_registry.c` + `INCASSET`), so the ELF grew by 180,224 B.
+- `screenshots/social-preview.png` (1280×640), `screenshots/brand-sheet.png`.
+
+Screenshots below are headless-Chrome UI previews at the PS5 browser size (1280×720) and
+desktop/mobile widths; install states are simulated (headless Chrome has no AppCache) and
+chain logs are sample output — **not hardware captures**. See `screenshots/README.md`.
+The install state machine was separately exercised in headless Chrome with a mocked
+`applicationCache`: `downloading` → `progress` → `cached` → `/install` → success;
+`updateready` → `swapCache()` → success; and `error` → repair overlay → cancel. All
+transitions set the expected text/classes/step-stage, with no JS exceptions and no
+scroll overflow at 1280×720.
+
+| | |
+|---|---|
+| ![Installer, caching](screenshots/installer-1280x720.png) | ![Installer, installed](screenshots/installer-success-1280x720.png) |
+| ![Pointer / loading screen](screenshots/pointer-1280x720.png) | ![Cached ElNino chain page](screenshots/chain-success-1280x720.png) |
+
+[Brand sheet](screenshots/brand-sheet.png) · [social preview 1280×640](screenshots/social-preview.png) ·
+[installer @ 1920×1080](screenshots/installer-1920x1080.png) · [installer mobile](screenshots/installer-mobile-390.png) ·
+[repair dialog](screenshots/installer-error-1280x720.png) · [chain first paint](screenshots/chain-initial-1280x720.png).
 
 ---
 
@@ -225,7 +279,8 @@ the post-reboot flow should start both Payload Manager and HydraPS5.
 
 ## 4. Installer ELF internals
 
-`nerdynino-installer.elf` (3,507,456 B) is built from:
+`nerdynino-installer.elf` (3,687,680 B; 3,507,456 B before the 2026-12-25 brand refresh
+added the new icon/logo PNGs) is built from:
 
 - **itsPLK/ps5-webkit-autoloader** (`main.c`, `http_server.c`) + **ps5-webkit-remote-loader**
   `installer/common` (GPL-3.0, vendored verbatim under `installer/common/`): the
@@ -260,7 +315,10 @@ Tile metadata (`installer/assets/param.json`):
 }
 ```
 
-Icon: `installer/assets/icon0.png` (512×512, from the ElNino project logo).
+Tile icon / logo: `installer/assets/icon0.png` (512×512) and `logo.png` (256×256), both
+rendered from `installer/assets/icon.svg` — the NerdyNino gradient **N** monogram with an
+orbit comet and spark (not the old ElNino flask). `param.json` still titles the tile
+**NerdyNino** (`titleId AUTO00001`). The SVG source is also in the repo at `assets/icon.svg`.
 
 ---
 
@@ -268,6 +326,11 @@ Icon: `installer/assets/icon0.png` (512×512, from the ElNino project logo).
 
 Console: PS5 10.0.4.102, FW 14.40, already jailbroken via ElNino; elfldr on 9021, pldmgr
 8084 and Dump Forge 8095 running. Installer loaded through elfldr with the exact menu URL.
+
+All runs below used the **2026-12-24 23:01:35 UTC** build (3,507,456 B, md5
+`694c42a49c88b54729aee0e4993c6dc6`). The 2026-12-25 UI/branding refresh build uses the same
+functional code and AppCache entries; its page/asset changes were verified in headless
+Chrome (see "UI and branding screenshots"), not on the console.
 
 **Run 1 — initial install, 22:46 UTC (16:46 local).** `curl 'http://10.0.4.102:9021/?uri=https%3A%2F%2Fmanuals.playstation.net%2Fpayloads%2Fnerdynino-installer.elf'`
 returned the installer's own stdout, including:
@@ -415,11 +478,12 @@ autoloader-1440/
 ├── Makefile                     installer.elf build (run inside SDK image)
 ├── Dockerfile.sdk               ps5-autoloader-sdk:arm64 (SDK + libmicrohttpd 1.0.1)
 ├── tools/openurl.c              dev helper: open a URL in the system browser (used for the offline dry runs)
+├── screenshots/                 headless UI previews + brand/social sources (see screenshots/README.md)
 ├── build/
 │   ├── nerdynino-installer.elf  built installer (same bytes as payloads/ mirror)
 │   └── dist/                    staged offline page tree (32 files + cache.appcache)
 ├── installer/
-│   ├── assets/{icon0.png, logo.png, param.json, pldmgr_v0.6.6.elf}
+│   ├── assets/{icon.svg, icon0.png, logo.png, param.json, pldmgr_v0.6.6.elf}
 │   ├── common/                  vendored ps5-webkit-remote-loader installer/common (GPL-3.0)
 │   ├── include/{aldr.h, aldr_version.h, installer_config.h, payload_store.h,
 │   │            file_registry.h, file_registry.c}   (generated: version, registry)
@@ -458,7 +522,8 @@ python3 installer/tools/verify_page.py   # manifest/URL/firmware-consistency che
 
 `build.sh` pins `BUILD_VERSION` (default `1.0.0`) and `BUILD_TIME` (UTC now) and exports
 them so `aldr_version.h`, the page footer and the manifest comment all agree. Bump
-`BUILD_VERSION` when the page changes; the changed manifest triggers the AppCache update.
+`BUILD_VERSION` for a release; every build also changes the manifest's build-time comment,
+which is enough for WebKit to see a new manifest and fetch the updated AppCache.
 Outputs: `build/nerdynino-installer.elf` and `REPO/payloads/nerdynino-installer.elf`.
 
 `verify_page.py` checks: every manifest entry exists; all 32 required URLs present; no
@@ -466,6 +531,16 @@ cache-busting query, no GitHub fallback, no `raw.githubusercontent.com`, no old 
 path; all six firmwares in offsets/calibration/supported.js; `__complete__` is last;
 placeholders resolve; installer gate includes exactly the ElNino list and the old
 3.00–13.60 Wobkot gate is gone.
+
+Current build (v1.0.0, built 2026-12-25 03:27:08 UTC, `verify_page.py`: `OK: 32 cache
+entries, v1.0.0, all required URLs present`):
+
+| File | Size (B) | MD5 | SHA-256 |
+|---|---:|---|---|
+| `build/nerdynino-installer.elf` (also `payloads/nerdynino-installer.elf`) | 3,687,680 | `6505ae3d36c72a3fac67c8a33515c48e` | `bf822db57d36c4833acc2af379a55ed17e3d3011e9ad5ba6b921affedf0403dc` |
+| `installer/assets/icon0.png` | 229,638 | — | — |
+| `installer/assets/logo.png` | 69,288 | — | — |
+| `build/dist/index.html` | 50,196 | — | — |
 
 ---
 

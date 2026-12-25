@@ -1,17 +1,19 @@
 <div align="center">
 
-<img src="assets/icon0.png" width="150" alt="NerdyNino" />
+<img src="assets/social-preview.png" alt="NerdyNino — ElNino offline autoloader for PS5" width="100%" />
 
 # NerdyNino
 
 ### Tap once. PS5 jailbreak from your home screen — offline.
 
-**An offline, homescreen autoloader for the [ElNino](https://github.com/BreadJS/elnino) chain.**
+**An offline, homescreen autoloader for the [ElNino](https://github.com/BreadJS/elnino) chain — by [@NerdyKidTech](https://github.com/Nerdykidtech).**
 
 [![PS5 14.40](https://img.shields.io/badge/PS5-14.40%20tested-e6002a?style=for-the-badge)](#-supported-firmware)
 [![ElNino](https://img.shields.io/badge/chain-ElNino-8b5cf6?style=for-the-badge)](https://github.com/BreadJS/elnino)
 [![Offline](https://img.shields.io/badge/no%20DNS%20%C2%B7%20no%20PC-2ea44f?style=for-the-badge)](#-how-it-works)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20GPL--3.0-blue?style=for-the-badge)](#-credits--license)
+[![by NerdyKidTech](https://img.shields.io/badge/by-NerdyKidTech-8b5cf6?style=for-the-badge&logo=github)](https://github.com/Nerdykidtech)
+[![GitHub repo](https://img.shields.io/badge/GitHub-Nerdykidtech%2FNerdyNino-181717?style=for-the-badge&logo=github)](https://github.com/Nerdykidtech/NerdyNino)
 
 </div>
 
@@ -44,6 +46,31 @@ After that, every boot is just:
   elfldr's local-file path (`127.0.0.1:9021/data/…`) right after the chain succeeds
 - 🧬 **All ElNino firmware branches bundled** — picked automatically from the User-Agent
 - 🔁 **Re-installable** — run the installer again to update the cached bundle
+
+---
+
+## 🖼️ Screens
+
+<table>
+<tr>
+<td width="50%"><img src="src/screenshots/installer-1280x720.png" alt="NerdyNino installer, caching the ElNino chain"></td>
+<td width="50%"><img src="src/screenshots/chain-success-1280x720.png" alt="Cached ElNino chain page inside NerdyNino"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Installer</b> — caches the chain, stages Payload Manager, installs the tile</sub></td>
+<td align="center"><sub><b>Cached ElNino page</b> — offline log console + Payload Manager handover</sub></td>
+</tr>
+</table>
+
+Also: [loading screen](src/screenshots/pointer-1280x720.png) · [install success](src/screenshots/installer-success-1280x720.png) ·
+[brand sheet](assets/brand-sheet.png) · [all screenshots](src/screenshots/README.md).
+
+> UI previews rendered in headless Chrome at the PS5 browser size (1280×720); install
+> states are simulated (Chrome has no AppCache) and the chain log is sample output — not
+> hardware captures. The brand is a gradient **N** monogram on a midnight aurora tile:
+> source [`assets/icon.svg`](assets/icon.svg) → `icon0.png` (512×512), `logo.png` (256×256),
+> [`assets/social-preview.png`](assets/social-preview.png) (1280×640). Editable
+> [`social-preview.html`](assets/social-preview.html) / [`brand-sheet.html`](assets/brand-sheet.html).
 
 ---
 
@@ -111,7 +138,7 @@ After that, every boot is just:
 ```
  one-time install                          after reboot — no PC, no DNS, no server
  ─────────────────                         ────────────────────────────────────────
- installer ELF (3.5 MB)                    NerdyNino tile (AUTO00001)
+ installer ELF (3.7 MB)                    NerdyNino tile (AUTO00001)
    └─ tiny MHD server 127.0.0.1:18181        └─ http://127.0.0.1:18181/app/index.html
         └─ browser loads page ──► AppCache        └─ served from AppCache (offline)
              32 entries cached                        └─ ElNino chain runs
@@ -146,11 +173,13 @@ After that, every boot is just:
 ## 📦 Repo layout
 
 ```
-installer/nerdynino-installer.elf   prebuilt installer (3.5 MB)
+installer/nerdynino-installer.elf   prebuilt installer (3.7 MB, 3,687,680 B)
 installer/pldmgr_v0.6.6.elf         Payload Manager staged to /data/nerdynino/
 src/                                installer source, AppCache page glue, build scripts
 src/README.md                       full design notes, hardware evidence, limitations
-assets/                             tile icon (icon0.png) + logo
+src/screenshots/                    headless UI previews + screenshot sources
+assets/                             brand: icon.svg, icon0.png, logo.png,
+                                    social-preview.png/.html, brand-sheet.png/.html
 ```
 
 ---
@@ -159,7 +188,15 @@ assets/                             tile icon (icon0.png) + logo
 
 | File | Size | MD5 | SHA-256 |
 |---|---:|---|---|
-| `installer/nerdynino-installer.elf` | 3,507,456 | `694c42a49c88b54729aee0e4993c6dc6` | `0767aa85dbaaff359fba42aeb7c8a0395fa15dccbeb26a2d8692d5c2758d2a94` |
+| `installer/nerdynino-installer.elf` | 3,687,680 | `6505ae3d36c72a3fac67c8a33515c48e` | `bf822db57d36c4833acc2af379a55ed17e3d3011e9ad5ba6b921affedf0403dc` |
+
+Build **v1.0.0**, built **2026-12-25 03:27:08 UTC** — the UI/branding refresh. It keeps the
+same installer logic, 32-entry AppCache and ElNino chain files as the 14.40 hardware-tested
+build (2026-12-24 23:01:35 UTC, md5 `694c42a49c88b54729aee0e4993c6dc6`); only the installer
+page, pointer page, cached-chain-page skin, GitHub links and tile/logo artwork changed.
+The refresh build has not been re-run on a console yet — re-run the installer from the
+jailbroken menu to refresh the cached page + tile. See
+[`src/README.md`](src/README.md) for the detailed build notes and hardware evidence.
 
 ---
 

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #05070f;
+    color: #eef2ff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden;
+    background-color: #05070f;
+    background-image:
+      radial-gradient(60% 70% at 8% 0%, rgba(124,92,255,.46) 0%, rgba(124,92,255,.16) 42%, rgba(124,92,255,0) 74%),
+      radial-gradient(58% 66% at 94% 100%, rgba(34,211,238,.34) 0%, rgba(34,211,238,.12) 44%, rgba(34,211,238,0) 76%),
+      radial-gradient(40% 48% at 94% 0%, rgba(244,114,182,.2) 0%, rgba(244,114,182,0) 70%);
+  }
+  .grid {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(72% 86% at 34% 40%, #000 0%, rgba(0,0,0,.65) 46%, rgba(0,0,0,0) 86%);
+    mask-image: radial-gradient(72% 86% at 34% 40%, #000 0%, rgba(0,0,0,.65) 46%, rgba(0,0,0,0) 86%);
+  }
+  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(165,180,252,.14); transform: rotate(-16deg); }
+  .ring.r1 { width: 1500px; height: 760px; left: -200px; top: 46%; }
+  .ring.r2 { width: 1180px; height: 600px; right: -360px; top: -12%; border-color: rgba(103,232,249,.12); }
+  .ring.r3 { width: 820px; height: 420px; right: -140px; top: 12%; border-color: rgba(244,114,182,.11); }
+
+  .banner {
+    position: relative; z-index: 2; width: 100%; height: 100%;
+    padding: 50px 64px 40px;
+    display: flex; flex-direction: column;
+  }
+  .topline { display: flex; align-items: center; justify-content: space-between; flex: none; }
+  .kicker { display: flex; align-items: center; gap: 11px; font-size: 11.5px; font-weight: 750; letter-spacing: .22em; text-transform: uppercase; color: #a9b6f7; white-space: nowrap; }
+  .kicker::before { content: ""; width: 26px; height: 1px; background: linear-gradient(90deg, rgba(165,180,252,0), #a5b4fc); }
+  .kicker .dot { width: 4px; height: 4px; border-radius: 50%; background: #67e8f9; }
+  .gh {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 8px 14px 8px 11px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.045);
+    color: #e4eaff; font-size: 13px; font-weight: 650; white-space: nowrap;
+  }
+  .gh svg { width: 18px; height: 18px; fill: currentColor; }
+  .gh .arrow { color: #67e8f9; font-size: 11px; }
+
+  .main { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; gap: 28px; padding-top: 4px; }
+  .copy { flex: 1 1 auto; min-width: 0; }
+  h1 { font-size: 114px; font-weight: 800; line-height: .92; letter-spacing: -0.055em; color: #f7f9ff; white-space: nowrap; }
+  .grad {
+    background: linear-gradient(92deg, #c4b5fd 0%, #a78bfa 32%, #67e8f9 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #a5f3fc;
+  }
+  .tag { margin-top: 22px; font-size: 29px; font-weight: 600; letter-spacing: -0.015em; color: #eef2ff; }
+  .tag em { font-style: normal; color: #a9b6f7; font-weight: 550; }
+  .sub { margin-top: 11px; max-width: 34em; color: #96a5c8; font-size: 16px; line-height: 1.55; }
+  .sub strong { color: #dbe3fb; font-weight: 650; }
+  .pills { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 9px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.045);
+    color: #c9d3ee; font-size: 12.5px; font-weight: 650; letter-spacing: .01em; white-space: nowrap;
+  }
+  .pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #67e8f9; }
+  .pill.p2::before { background: #a78bfa; }
+  .pill.p3::before { background: #5eead4; }
+  .url-row { margin-top: 22px; display: flex; align-items: center; gap: 9px; color: #8796b9; font-size: 13.5px; }
+  .url-row svg { width: 16px; height: 16px; fill: #b9c5e4; }
+  .url-row strong { color: #c6d1ec; font-weight: 650; }
+  .url-row .arrow { color: #67e8f9; font-size: 11px; }
+
+  .art { position: relative; flex: none; width: 350px; height: 350px; display: flex; align-items: center; justify-content: center; }
+  .art .glow {
+    position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,92,255,.45) 0%, rgba(34,211,238,.18) 40%, rgba(34,211,238,0) 68%);
+  }
+  .art .orbit { position: absolute; left: 50%; top: 50%; width: 430px; height: 190px; margin: -95px 0 0 -215px; border-radius: 50%; border: 1px solid rgba(165,180,252,.28); transform: rotate(-22deg); }
+  .art .orbit::after { content: ""; position: absolute; top: 50%; right: 20px; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: #c8fbff; box-shadow: 0 0 24px rgba(103,232,249,1); }
+  .art .orbit.o2 { width: 380px; height: 150px; margin: -75px 0 0 -190px; transform: rotate(16deg); border-color: rgba(103,232,249,.16); }
+  .art .orbit.o2::after { display: none; }
+  .art .icon { position: relative; z-index: 2; width: 268px; height: 268px; border-radius: 62px; box-shadow: 0 42px 100px rgba(0,0,0,.68), 0 0 90px rgba(124,92,255,.32); }
+
+  .flow {
+    flex: none; display: flex; align-items: center; gap: 14px;
+    padding: 15px 20px; border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.09);
+    background: rgba(8,12,28,.62);
+    box-shadow: 0 1px 0 rgba(255,255,255,.05) inset;
+  }
+  .flow-label { flex: none; font-size: 9.5px; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; color: #7f8eb3; padding-right: 4px; white-space: nowrap; }
+  .flow .step { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #dbe4ff; white-space: nowrap; }
+  .flow .step .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .flow .step:nth-of-type(1) .dot { background: #a78bfa; box-shadow: 0 0 10px rgba(167,139,250,.8); }
+  .flow .step:nth-of-type(2) .dot { background: #67e8f9; box-shadow: 0 0 10px rgba(103,232,249,.8); }
+  .flow .step:nth-of-type(3) .dot { background: #5eead4; box-shadow: 0 0 10px rgba(94,234,212,.8); }
+  .flow .step:nth-of-type(4) .dot { background: #f472b6; box-shadow: 0 0 10px rgba(244,114,182,.8); }
+  .flow .step:nth-of-type(5) .dot { background: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,.8); }
+  .flow .sep { color: #4e5c80; font-size: 14px; }
+  .flow .grow { flex: 1 1 auto; }
+  .flow .made { color: #7e8cb0; font-size: 11.5px; white-space: nowrap; }
+  .flow .made strong { color: #b9c5e4; font-weight: 650; }
+</style>
+</head>
+<body>
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+  </div>
+  <div class="banner">
+    <div class="topline">
+      <div class="kicker">PS5 home-screen autoloader <span class="dot"></span> ElNino, offline</div>
+      <div class="gh">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>@NerdyKidTech</span>
+        <span class="arrow">&#8599;</span>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="copy">
+        <h1>Nerdy<span class="grad">Nino</span></h1>
+        <p class="tag">ElNino offline autoloader for PS5</p>
+        <p class="sub">One tap from your home screen. The whole chain runs from the console&rsquo;s own cache &mdash; <strong>no PC, no DNS, no server.</strong></p>
+        <div class="pills">
+          <span class="pill">PS5 14.00&ndash;14.40</span>
+          <span class="pill p2">Fully offline</span>
+          <span class="pill p3">One-tap home-screen tile</span>
+        </div>
+        <div class="url-row">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span><strong>github.com/Nerdykidtech/NerdyNino</strong></span>
+          <span class="arrow">&#8599;</span>
+        </div>
+      </div>
+
+      <div class="art">
+        <div class="glow"></div>
+        <div class="orbit"></div>
+        <div class="orbit o2"></div>
+        <img class="icon" src="../installer/assets/icon.svg" width="268" height="268" alt="NerdyNino" />
+      </div>
+    </div>
+
+    <div class="flow">
+      <span class="flow-label">One tap</span>
+      <span class="step"><span class="dot"></span>NerdyNino tile</span>
+      <span class="sep">&rarr;</span>
+      <span class="step"><span class="dot"></span>ElNino chain</span>
+      <span class="sep">&rarr;</span>
+      <span class="step"><span class="dot"></span>&#9733; Debug Settings</span>
+      <span class="sep">&rarr;</span>
+      <span class="step"><span class="dot"></span>Payload Manager</span>
+      <span class="sep">&rarr;</span>
+      <span class="step"><span class="dot"></span>HydraPS5</span>
+      <span class="grow"></span>
+      <span class="made">Made by <strong>NerdyKidTech</strong></span>
+    </div>
+  </div>
+</body>
+</html>

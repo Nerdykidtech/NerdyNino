@@ -4,8 +4,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070f" />
   <title>NerdyNino Installer v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
   <style>
+    :root {
+      --bg: #05070f;
+      --ink: #f1f5ff;
+      --muted: #9aa8ca;
+      --dim: #6f7ea3;
+      --violet: #8b5cf6;
+      --indigo: #6366f1;
+      --cyan: #22d3ee;
+      --pink: #f472b6;
+      --mint: #5eead4;
+      --line: rgba(255, 255, 255, 0.09);
+      --card: #0b1024;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -13,16 +29,482 @@
       box-sizing: border-box;
     }
 
-    html,
-    body {
+    html {
       height: 100%;
     }
 
     body {
-      font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      background: #0f172a;
-      background: -webkit-linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
-      color: #e2e8f0;
+      min-height: 100%;
+      position: relative;
+      overflow-x: hidden;
+      background: #05070f;
+      color: #f1f5ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 20px 26px 18px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Ambient background: aurora glows, faint grid, orbit rings.         */
+    /* ------------------------------------------------------------------ */
+
+    .bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: #05070f;
+      background-image:
+        -webkit-radial-gradient(14% 2%, 58% 58%, rgba(124, 92, 255, 0.42) 0%, rgba(124, 92, 255, 0.16) 40%, rgba(124, 92, 255, 0) 72%),
+        -webkit-radial-gradient(88% 100%, 56% 56%, rgba(34, 211, 238, 0.3) 0%, rgba(34, 211, 238, 0.1) 42%, rgba(34, 211, 238, 0) 74%),
+        -webkit-radial-gradient(90% 4%, 40% 42%, rgba(244, 114, 182, 0.16) 0%, rgba(244, 114, 182, 0) 70%);
+      background-image:
+        radial-gradient(58% 58% at 14% 2%, rgba(124, 92, 255, 0.42) 0%, rgba(124, 92, 255, 0.16) 40%, rgba(124, 92, 255, 0) 72%),
+        radial-gradient(56% 56% at 88% 100%, rgba(34, 211, 238, 0.3) 0%, rgba(34, 211, 238, 0.1) 42%, rgba(34, 211, 238, 0) 74%),
+        radial-gradient(40% 42% at 90% 4%, rgba(244, 114, 182, 0.16) 0%, rgba(244, 114, 182, 0) 70%);
+    }
+
+    .bg-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        -webkit-linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        -webkit-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: -webkit-radial-gradient(50% 38%, 70% 70%, #000 0%, rgba(0, 0, 0, 0.72) 38%, rgba(0, 0, 0, 0) 80%);
+      mask-image: radial-gradient(70% 70% at 50% 38%, #000 0%, rgba(0, 0, 0, 0.72) 38%, rgba(0, 0, 0, 0) 80%);
+    }
+
+    .bg-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(165, 180, 252, 0.12);
+    }
+
+    .bg-ring.ring-a {
+      width: 1580px;
+      height: 780px;
+      left: -240px;
+      top: 40%;
+      -webkit-transform: rotate(-15deg);
+      transform: rotate(-15deg);
+    }
+
+    .bg-ring.ring-b {
+      width: 1120px;
+      height: 560px;
+      right: -320px;
+      top: 2%;
+      border-color: rgba(103, 232, 249, 0.11);
+      -webkit-transform: rotate(-15deg);
+      transform: rotate(-15deg);
+    }
+
+    .bg-ring.ring-c {
+      width: 700px;
+      height: 360px;
+      left: -180px;
+      top: 16%;
+      border-color: rgba(244, 114, 182, 0.1);
+      -webkit-transform: rotate(-15deg);
+      transform: rotate(-15deg);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: auto 0;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Top bar                                                            */
+    /* ------------------------------------------------------------------ */
+
+    .topbar {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 6px;
+    }
+
+    .topbar-left {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar-brand {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 10px;
+      color: #f1f5ff;
+      text-decoration: none;
+    }
+
+    .topbar-icon {
+      display: block;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      -webkit-box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .topbar-word {
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .grad {
+      background: -webkit-linear-gradient(92deg, #c4b5fd 0%, #a78bfa 32%, #67e8f9 100%);
+      background: linear-gradient(92deg, #c4b5fd 0%, #a78bfa 32%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #a5f3fc;
+    }
+
+    .version-pill {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #c9d3ef;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+    }
+
+    .version-pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #5eead4;
+      -webkit-box-shadow: 0 0 9px rgba(94, 234, 212, 0.9);
+      box-shadow: 0 0 9px rgba(94, 234, 212, 0.9);
+    }
+
+    .gh-btn {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px 8px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.045);
+      color: #e4eaff;
+      font-size: 12.5px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+      -webkit-transition: background 0.18s ease, border-color 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .gh-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      -webkit-flex: none;
+      flex: none;
+    }
+
+    .gh-btn .arrow {
+      color: #67e8f9;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .gh-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .gh-btn:focus,
+    a:focus,
+    button:focus {
+      outline: 2px solid #67e8f9;
+      outline-offset: 2px;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Main card                                                          */
+    /* ------------------------------------------------------------------ */
+
+    .app-card {
+      position: relative;
+      display: -ms-grid;
+      display: grid;
+      -ms-grid-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: 32px;
+      padding: 32px 34px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: -webkit-linear-gradient(155deg, rgba(22, 27, 58, 0.93) 0%, rgba(9, 13, 30, 0.96) 60%, rgba(6, 9, 22, 0.98) 100%);
+      background: linear-gradient(155deg, rgba(22, 27, 58, 0.93) 0%, rgba(9, 13, 30, 0.96) 60%, rgba(6, 9, 22, 0.98) 100%);
+      -webkit-box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 0 1px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 0 0 1px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .app-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 7%;
+      right: 7%;
+      height: 1px;
+      background: -webkit-linear-gradient(90deg, rgba(139, 92, 246, 0) 0%, rgba(139, 92, 246, 0.95) 30%, rgba(34, 211, 238, 0.95) 70%, rgba(34, 211, 238, 0) 100%);
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0) 0%, rgba(139, 92, 246, 0.95) 30%, rgba(34, 211, 238, 0.95) 70%, rgba(34, 211, 238, 0) 100%);
+      z-index: 2;
+    }
+
+    .app-card::after {
+      content: "";
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      right: -240px;
+      top: -320px;
+      border-radius: 50%;
+      background: -webkit-radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(139, 92, 246, 0) 70%);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(139, 92, 246, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero,
+    .live {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    /* ---------- left: brand + story ---------- */
+
+    .hero {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+
+    .hero-head {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 17px;
+      margin-bottom: 14px;
+    }
+
+    .hero-icon {
+      display: block;
+      -webkit-flex: none;
+      flex: none;
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      -webkit-box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-heading {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin-bottom: 6px;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 8px;
+      color: #a9b6f7;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.19em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      -webkit-flex: none;
+      flex: none;
+      background: -webkit-linear-gradient(90deg, rgba(165, 180, 252, 0) 0%, #a5b4fc 100%);
+      background: linear-gradient(90deg, rgba(165, 180, 252, 0) 0%, #a5b4fc 100%);
+    }
+
+    h1 {
+      color: #f6f8ff;
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+    }
+
+    .tagline {
+      margin-top: 14px;
+      max-width: 31em;
+      color: #a8b4d4;
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+
+    .tagline strong {
+      color: #edf1ff;
+      font-weight: 650;
+    }
+
+    .pills {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      color: #c5cfea;
+      font-size: 10.5px;
+      font-weight: 650;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+    }
+
+    .pill::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #67e8f9;
+      -webkit-flex: none;
+      flex: none;
+    }
+
+    .next {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .next-title {
+      margin-bottom: 10px;
+      color: #8795b9;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .next-list {
+      list-style: none;
+    }
+
+    .next-list li {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+      color: #c6d0ea;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .next-list .n {
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -32,89 +514,292 @@
       -webkit-box-pack: center;
       -webkit-justify-content: center;
       justify-content: center;
-      min-height: 100%;
-      text-align: center;
+      -webkit-flex: none;
+      flex: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.055);
+      color: #dbe4ff;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
     }
 
-    #footer {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      -webkit-transform: translateX(-50%);
-      transform: translateX(-50%);
-      font-size: 0.75rem;
-      color: #4b5563;
-      line-height: 1.5;
-      text-align: center;
-      z-index: 20;
+    .next-list strong {
+      color: #f2f5ff;
+      font-weight: 650;
     }
 
-    main {
-      max-width: 42rem;
-      padding: 2rem;
+    .next-list em {
+      color: #8fe9f8;
+      font-style: normal;
+      font-weight: 650;
     }
 
-    .logo {
-      display: inline-block;
-      width: 8rem;
-      height: 8rem;
-      margin-bottom: 2rem;
+    .next-list .sep {
+      color: #5e6d8f;
+      padding: 0 2px;
     }
 
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 1rem;
+    /* ---------- right: live install panel ---------- */
+
+    .live {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      padding: 22px 24px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: -webkit-linear-gradient(165deg, rgba(15, 20, 46, 0.95) 0%, rgba(6, 9, 23, 0.96) 100%);
+      background: linear-gradient(165deg, rgba(15, 20, 46, 0.95) 0%, rgba(6, 9, 23, 0.96) 100%);
+      -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+      overflow: hidden;
     }
 
-    p {
-      font-size: 1.375rem;
-      line-height: 1.5;
-      color: #94a3b8;
+    .live::before {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -110px;
+      width: 320px;
+      height: 240px;
+      border-radius: 50%;
+      background: -webkit-radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(34, 211, 238, 0) 70%);
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(34, 211, 238, 0) 70%);
+      pointer-events: none;
+    }
+
+    .live-head {
+      position: relative;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .live-kicker {
+      display: -webkit-inline-box;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 8px;
+      color: #9ba9cf;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #67e8f9;
+      -webkit-box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.13), 0 0 14px rgba(103, 232, 249, 0.85);
+      box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.13), 0 0 14px rgba(103, 232, 249, 0.85);
+      -webkit-animation: livePulse 2s ease-in-out infinite;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+
+    .live-mode {
+      color: #7483a8;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
     #status {
-      font-size: 1.5rem;
-      font-weight: 500;
-      color: #38bdf8;
-      margin-bottom: 0.5rem;
+      position: relative;
+      margin-bottom: 8px;
+      color: #f6f8ff;
+      font-size: 29px;
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    #detail {
+      position: relative;
+      min-height: 41px;
+      margin-bottom: 16px;
+      color: #98a6c8;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .meter {
+      margin-top: auto;
+    }
+
+    .meter-head {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: baseline;
+      -webkit-align-items: baseline;
+      align-items: baseline;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .meter-label {
+      color: #8391b4;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    #percent {
+      color: #f2f6ff;
+      font-size: 20px;
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
     #progress {
       position: relative;
       width: 100%;
-      max-width: 30rem;
-      height: 1.25rem;
-      margin: 1.75rem auto 0;
-      background: #1b2436;
-      border: 1px solid #2c3e5a;
-      border-radius: 8px;
+      height: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      background: #10162d;
       overflow: hidden;
+      -webkit-box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
     }
 
     #progressBar {
       position: absolute;
       top: 0;
       left: 0;
-      height: 100%;
       width: 100%;
-      background: #38bdf8;
-      background: -webkit-linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+      height: 100%;
+      border-radius: 999px;
+      background: #6366f1;
+      background: -webkit-linear-gradient(90deg, #8b5cf6 0%, #6366f1 34%, #22d3ee 100%);
+      background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 34%, #22d3ee 100%);
       -webkit-transform: scaleX(0);
       transform: scaleX(0);
       -webkit-transform-origin: left center;
       transform-origin: left center;
-      -webkit-transition: -webkit-transform 0.3s ease-out;
-      transition: transform 0.3s ease-out;
+      -webkit-transition: -webkit-transform 0.35s ease-out;
+      transition: transform 0.35s ease-out;
+      overflow: hidden;
     }
 
-    #percent {
+    #progressBar::after {
+      content: "";
       position: absolute;
       top: 0;
       left: 0;
-      width: 100%;
+      width: 42%;
       height: 100%;
+      background: -webkit-linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0) 100%);
+      -webkit-animation: barShimmer 2.2s linear infinite;
+      animation: barShimmer 2.2s linear infinite;
+    }
+
+    #progress.success #progressBar {
+      background: #22c55e;
+      background: -webkit-linear-gradient(90deg, #10b981 0%, #34d399 45%, #67e8f9 100%);
+      background: linear-gradient(90deg, #10b981 0%, #34d399 45%, #67e8f9 100%);
+    }
+
+    #progress.error #progressBar {
+      background: #ef4444;
+      background: -webkit-linear-gradient(90deg, #dc2626 0%, #f87171 100%);
+      background: linear-gradient(90deg, #dc2626 0%, #f87171 100%);
+    }
+
+    #progress.error #progressBar::after {
+      display: none;
+    }
+
+    #progress.indeterminate #progressBar {
+      -webkit-animation: cachePulse 1.2s ease-in-out infinite alternate;
+      animation: cachePulse 1.2s ease-in-out infinite alternate;
+    }
+
+    #status.success {
+      color: #86f7c8;
+    }
+
+    #status.error {
+      color: #ff9d9d;
+    }
+
+    /* ---------- step row ---------- */
+
+    .steps {
+      list-style: none;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.09);
+    }
+
+    .step {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 7px;
+      color: #627195;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .step + .step {
+      margin-left: 8px;
+    }
+
+    .step + .step::before {
+      content: "";
+      width: 15px;
+      height: 1px;
+      margin-right: 8px;
+      -webkit-flex: none;
+      flex: none;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .step-dot {
+      position: relative;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -124,34 +809,179 @@
       -webkit-box-pack: center;
       -webkit-justify-content: center;
       justify-content: center;
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-      z-index: 1;
-      pointer-events: none;
+      -webkit-flex: none;
+      flex: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
+    /* active step */
+    .steps[data-stage="cache"] .step-cache,
+    .steps[data-stage="install"] .step-install,
+    .steps[data-stage="done"] .step-cache,
+    .steps[data-stage="done"] .step-install,
+    .steps[data-stage="done"] .step-done {
+      color: #f1f5ff;
+    }
+
+    .steps[data-stage="cache"] .step-cache .step-dot,
+    .steps[data-stage="install"] .step-install .step-dot,
+    .steps[data-stage="done"] .step-dot {
+      border-color: transparent;
+      background: -webkit-linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+      background: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+      -webkit-box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
+    }
+
+    .steps[data-stage="cache"] .step-cache .step-dot::after,
+    .steps[data-stage="install"] .step-install .step-dot::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    /* completed steps */
+    .steps[data-stage="install"] .step-cache .step-dot::after,
+    .steps[data-stage="done"] .step-dot::after {
+      content: "";
+      width: 7px;
+      height: 4px;
+      border-left: 1.7px solid #fff;
+      border-bottom: 1.7px solid #fff;
+      -webkit-transform: rotate(-45deg) translate(0, -1px);
+      transform: rotate(-45deg) translate(0, -1px);
+    }
+
+    .steps[data-stage="install"] .step-cache,
+    .steps[data-stage="done"] .step {
+      color: #dbe6ff;
+    }
+
+    .steps[data-stage="error"] .step {
+      color: #63708f;
+    }
+
+    /* ---------- log ---------- */
+
     #logContainer {
-      margin-top: 1rem;
+      position: relative;
+      margin-top: 14px;
       width: 100%;
-      max-width: 40rem;
-      height: 12rem;
-      background: #000;
-      border: 1px solid #2c3e5a;
-      border-radius: 8px;
+      height: 78px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      background: #04060f;
+      color: #8b9dc0;
       overflow-y: auto;
       text-align: left;
-      font-family: monospace;
-      font-size: 0.8rem;
-      padding: 0.5rem;
-      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 10.5px;
+      line-height: 1.65;
       white-space: pre-wrap;
       word-wrap: break-word;
+      -webkit-overflow-scrolling: touch;
+      -webkit-box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
     }
+
     #logContainer.error {
-      color: #f00;
+      color: #ff9c9c;
     }
+
+    /* ------------------------------------------------------------------ */
+    /* Footer                                                             */
+    /* ------------------------------------------------------------------ */
+
+    #footer {
+      position: relative;
+      z-index: 1;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 7px;
+      padding: 2px 10px 0;
+      text-align: center;
+    }
+
+    .foot-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 5px 11px;
+      color: #7e8cb0;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .foot-brand {
+      color: #d9e2fa;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .foot-row a {
+      color: #b9c5e4;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 1px;
+      -webkit-transition: color 0.18s ease, border-color 0.18s ease;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .foot-row a:hover {
+      color: #ffffff;
+      border-color: #67e8f9;
+    }
+
+    .foot-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #4c5a7c;
+    }
+
+    .foot-meta {
+      color: #6e7ca0;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .foot-credits {
+      max-width: 960px;
+      color: #5d6a8a;
+      font-size: 10.5px;
+      line-height: 1.65;
+    }
+
+    .foot-credits strong {
+      color: #7b89ab;
+      font-weight: 600;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Cache-corrupt repair overlay                                       */
+    /* ------------------------------------------------------------------ */
 
     #cacheCorruptOverlay {
       position: fixed;
@@ -159,7 +989,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(2, 6, 23, 0.85);
+      z-index: 100;
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
@@ -169,30 +999,69 @@
       -webkit-box-pack: center;
       -webkit-justify-content: center;
       justify-content: center;
-      z-index: 100;
+      padding: 24px;
+      background: rgba(3, 5, 13, 0.9);
     }
 
     #cacheCorruptOverlay .card {
-      background: #1b2436;
-      border: 1px solid #2c3e5a;
-      border-radius: 12px;
-      max-width: 34rem;
-      padding: 2rem;
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      padding: 30px 28px 26px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: -webkit-linear-gradient(160deg, #171c3b 0%, #0a0e21 100%);
+      background: linear-gradient(160deg, #171c3b 0%, #0a0e21 100%);
+      -webkit-box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
       text-align: center;
+      overflow: hidden;
     }
 
-    #cacheCorruptOverlay h2 {
-      font-size: 1.6rem;
-      font-weight: 600;
+    #cacheCorruptOverlay .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: -webkit-linear-gradient(90deg, rgba(251, 191, 36, 0) 0%, rgba(251, 191, 36, 0.9) 50%, rgba(251, 191, 36, 0) 100%);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0) 0%, rgba(251, 191, 36, 0.9) 50%, rgba(251, 191, 36, 0) 100%);
+    }
+
+    .repair-icon {
+      display: block;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 15px;
+      -webkit-box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .repair-kicker {
+      margin-bottom: 8px;
       color: #fbbf24;
-      margin-bottom: 1rem;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
     }
 
-    #cacheCorruptOverlay p {
-      font-size: 1.125rem;
+    #repairTitle {
+      margin-bottom: 10px;
+      color: #fff3d6;
+      font-size: 22px;
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    #repairMessage {
+      margin-bottom: 20px;
+      color: #b5c0dc;
+      font-size: 13.5px;
       line-height: 1.6;
-      color: #cbd5e1;
-      margin-bottom: 1.5rem;
     }
 
     #cacheCorruptOverlay .actions {
@@ -202,7 +1071,9 @@
       -webkit-box-pack: center;
       -webkit-justify-content: center;
       justify-content: center;
-      gap: 1rem;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     #cacheCorruptOverlay .actions[hidden] {
@@ -210,94 +1081,395 @@
     }
 
     #cacheCorruptOverlay .btn {
-      font-size: 1.125rem;
-      font-weight: 600;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      border: none;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
       cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     #cacheCorruptOverlay .btn.primary {
-      background: #2563eb;
-      background: -webkit-linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
-      color: #fff;
+      background: #6d28d9;
+      background: -webkit-linear-gradient(90deg, #7c3aed 0%, #06b6d4 100%);
+      background: linear-gradient(90deg, #7c3aed 0%, #06b6d4 100%);
+      color: #ffffff;
+      -webkit-box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
     }
 
     #cacheCorruptOverlay .btn.secondary {
-      background: #334155;
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #dbe3f7;
     }
 
-    [hidden] {
-      display: none !important;
+    #cacheCorruptOverlay .btn:disabled {
+      opacity: 0.55;
+      cursor: default;
     }
 
-    main {
-      width: 100%;
+    /* ------------------------------------------------------------------ */
+    /* Animations                                                         */
+    /* ------------------------------------------------------------------ */
+
+    @-webkit-keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
 
-    #detail { white-space: pre-line; }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
 
-    #status.success { color: #22c55e; }
-    #status.error { color: #ef4444; }
-    #progress.success #progressBar {
-      background: #22c55e;
-      background: -webkit-linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+    @-webkit-keyframes barShimmer {
+      0% { -webkit-transform: translateX(-120%); transform: translateX(-120%); }
+      100% { -webkit-transform: translateX(340%); transform: translateX(340%); }
     }
-    #progress.error #progressBar {
-      background: #ef4444;
-      background: -webkit-linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+
+    @keyframes barShimmer {
+      0% { -webkit-transform: translateX(-120%); transform: translateX(-120%); }
+      100% { -webkit-transform: translateX(340%); transform: translateX(340%); }
     }
-    #progress.indeterminate #progressBar {
-      -webkit-animation: cachePulse 1.2s ease-in-out infinite alternate;
-      animation: cachePulse 1.2s ease-in-out infinite alternate;
-    }
+
     @-webkit-keyframes cachePulse {
-      from { opacity: 0.35; }
-      to { opacity: 1; }
-    }
-    @keyframes cachePulse {
-      from { opacity: 0.35; }
+      from { opacity: 0.45; }
       to { opacity: 1; }
     }
 
-    @media (max-width: 560px) {
-      body { height: auto; display: block; }
-      main { padding: 2rem 1rem; }
-      h1 { font-size: 2rem; }
-      #footer {
-        position: static;
-        width: 100%;
-        padding: 0 0.5rem 12px;
-        -webkit-transform: none;
-        transform: none;
+    @keyframes cachePulse {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Responsive                                                         */
+    /* ------------------------------------------------------------------ */
+
+    @media (max-width: 1020px) {
+      .wrap {
+        max-width: 760px;
       }
-      #cacheCorruptOverlay .card { margin: 1rem; }
+
+      .app-card {
+        -ms-grid-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+        padding: 28px;
+      }
+
+      h1 {
+        font-size: 54px;
+      }
+
+      .next {
+        margin-top: 18px;
+        padding-top: 16px;
+      }
+    }
+
+    @media (max-height: 690px) and (min-width: 1021px) {
+      body {
+        padding: 14px 26px;
+      }
+
+      .wrap {
+        gap: 12px;
+      }
+
+      .app-card {
+        gap: 28px;
+        padding: 26px 32px;
+      }
+
+      .hero-head {
+        margin-bottom: 10px;
+      }
+
+      .hero-icon {
+        width: 68px;
+        height: 68px;
+      }
+
+      h1 {
+        font-size: 52px;
+      }
+
+      .tagline {
+        margin-top: 10px;
+        font-size: 14.5px;
+      }
+
+      .pills {
+        margin-top: 12px;
+      }
+
+      .next {
+        margin-top: 14px;
+        padding-top: 12px;
+      }
+
+      .next-list li {
+        padding: 3px 0;
+        font-size: 12.5px;
+      }
+
+      #status {
+        font-size: 26px;
+      }
+
+      .live {
+        padding: 19px 22px 17px;
+      }
+
+      #logContainer {
+        height: 64px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        padding: 14px 12px 16px;
+      }
+
+      .wrap {
+        gap: 13px;
+      }
+
+      .topbar {
+        padding: 0 2px;
+        gap: 10px;
+      }
+
+      .topbar-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+
+      .topbar-word {
+        font-size: 16px;
+      }
+
+      .version-pill {
+        display: none;
+      }
+
+      .gh-btn {
+        padding: 7px 11px 7px 9px;
+        font-size: 11.5px;
+        gap: 6px;
+      }
+
+      .gh-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .app-card {
+        padding: 22px 18px;
+        border-radius: 22px;
+      }
+
+      .hero-head {
+        gap: 12px;
+      }
+
+      .hero-icon {
+        width: 62px;
+        height: 62px;
+        border-radius: 16px;
+      }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.15em;
+        white-space: normal;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .tagline {
+        font-size: 14px;
+      }
+
+      .next-list li {
+        font-size: 12.5px;
+      }
+
+      .live {
+        padding: 18px 16px 16px;
+        border-radius: 16px;
+      }
+
+      #status {
+        font-size: 24px;
+      }
+
+      #detail {
+        min-height: 0;
+        font-size: 12.5px;
+      }
+
+      #logContainer {
+        height: 68px;
+      }
+
+      .steps {
+        -webkit-flex-wrap: wrap;
+        flex-wrap: wrap;
+        row-gap: 7px;
+      }
+
+      .step {
+        font-size: 10.5px;
+      }
+
+      .step + .step {
+        margin-left: 4px;
+      }
+
+      .step + .step::before {
+        width: 10px;
+        margin-right: 5px;
+      }
+
+      .foot-row {
+        font-size: 10.5px;
+        gap: 4px 8px;
+      }
+
+      .foot-credits {
+        font-size: 9.5px;
+      }
+
+      #cacheCorruptOverlay .card {
+        padding: 24px 20px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #progressBar,
+      #progressBar::after,
+      .live-dot,
+      #progress.indeterminate #progressBar {
+        -webkit-animation: none !important;
+        animation: none !important;
+        -webkit-transition: none !important;
+        transition: none !important;
+      }
     }
   </style>
 
 </head>
 
 <body>
-  <main>
-    <img class="logo" src="/logo.png" alt="NerdyNino" />
-    <h1>NerdyNino Installer</h1>
-    <p id="status">Caching NerdyNino...</p>
-    <p id="detail">Please wait a moment. Do not close this page yet!</p>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-ring ring-a"></div>
+    <div class="bg-ring ring-b"></div>
+    <div class="bg-ring ring-c"></div>
+  </div>
 
-    <div id="progress" role="progressbar" aria-label="Cache download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div id="progressBar"></div>
-      <div id="percent">0%</div>
-    </div>
-    <div id="logContainer" hidden></div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="topbar-brand" href="https://github.com/Nerdykidtech/NerdyNino" target="_blank" rel="noopener">
+          <img class="topbar-icon" src="/logo.png" width="34" height="34" alt="" />
+          <span class="topbar-word">Nerdy<span class="grad">Nino</span></span>
+        </a>
+        <span class="version-pill" title="Installer version">v[[VERSION_PLACEHOLDER]]</span>
+      </div>
+      <a class="gh-btn" href="https://github.com/Nerdykidtech" target="_blank" rel="noopener" aria-label="NerdyKidTech on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>@NerdyKidTech</span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+    </header>
 
-  </main>
+    <main class="app-card">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-head">
+          <img class="hero-icon" src="/logo.png" width="78" height="78" alt="NerdyNino app icon" />
+          <div class="hero-heading">
+            <p class="eyebrow">ElNino offline autoloader for PS5</p>
+            <h1 id="hero-title">Nerdy<span class="grad">Nino</span></h1>
+          </div>
+        </div>
 
-  <footer id="footer">NerdyNino v[[VERSION_PLACEHOLDER]] &middot; ElNino offline autoloader (built [[BUILD_TIME_PLACEHOLDER]])<br />Installer based on itsPLK&rsquo;s WebKit Autoloader (GPL-3.0) &middot; ElNino chain by BreadJS, Ascend &amp; GK1899</footer>
+        <p class="tagline">One tap from your home screen. <strong>ElNino runs entirely from the console&rsquo;s own cache</strong> &mdash; no PC, no DNS, no server after this install.</p>
+
+        <div class="pills" aria-label="Highlights">
+          <span class="pill">PS5 14.00&ndash;14.40</span>
+          <span class="pill">Fully offline</span>
+          <span class="pill">No PC &middot; no DNS</span>
+        </div>
+
+        <div class="next">
+          <p class="next-title">What happens next</p>
+          <ol class="next-list">
+            <li><span class="n" aria-hidden="true">1</span><span><strong>Reboot</strong> the PS5 once</span></li>
+            <li><span class="n" aria-hidden="true">2</span><span>Launch the <strong>NerdyNino</strong> tile</span></li>
+            <li><span class="n" aria-hidden="true">3</span><span><strong>ElNino</strong> runs offline <span class="sep">&rarr;</span> <em>&#9733; Debug Settings</em></span></li>
+            <li><span class="n" aria-hidden="true">4</span><span><strong>Payload Manager</strong> opens <span class="sep">&middot;</span> HydraPS5 too, if installed</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="live" aria-label="Installation progress">
+        <div class="live-head">
+          <span class="live-kicker"><span class="live-dot" aria-hidden="true"></span>Install status</span>
+          <span class="live-mode">PS5 &middot; local</span>
+        </div>
+
+        <p id="status" role="status" aria-live="polite">Caching NerdyNino...</p>
+        <p id="detail">Please wait a moment. Do not close this page yet!</p>
+
+        <div class="meter" id="meter">
+          <div class="meter-head">
+            <span class="meter-label">Offline cache</span>
+            <span id="percent">0%</span>
+          </div>
+          <div id="progress" role="progressbar" aria-label="Cache download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+
+        <ol class="steps" id="steps" data-stage="cache" aria-label="Install steps">
+          <li class="step step-cache"><span class="step-dot" aria-hidden="true"></span><span>Caching chain</span></li>
+          <li class="step step-install"><span class="step-dot" aria-hidden="true"></span><span>Installing tile</span></li>
+          <li class="step step-done"><span class="step-dot" aria-hidden="true"></span><span>Done</span></li>
+        </ol>
+
+        <div id="logContainer" hidden></div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="foot-row">
+        <span class="foot-brand">Nerdy<span class="grad">Nino</span></span>
+        <span class="foot-dot" aria-hidden="true"></span>
+        <span>Made by <a href="https://github.com/Nerdykidtech" target="_blank" rel="noopener">NerdyKidTech</a></span>
+        <span class="foot-dot" aria-hidden="true"></span>
+        <a href="https://github.com/Nerdykidtech/NerdyNino" target="_blank" rel="noopener">NerdyNino on GitHub &#8599;</a>
+        <span class="foot-dot" aria-hidden="true"></span>
+        <span class="foot-meta">v[[VERSION_PLACEHOLDER]] &middot; built [[BUILD_TIME_PLACEHOLDER]]</span>
+      </div>
+      <p class="foot-credits">ElNino by <strong>BreadJS</strong>, <strong>Ascend</strong> &amp; <strong>GK1899</strong>, with <strong>sidharthify</strong> &middot; Installer based on <strong>itsPLK&rsquo;s WebKit Autoloader</strong> (GPL-3.0) &middot; ps5-payload-sdk / elfldr &middot; Dump Forge &middot; Payload Manager</p>
+    </footer>
+  </div>
 
   <div id="cacheCorruptOverlay" role="dialog" aria-modal="true" aria-labelledby="repairTitle" aria-describedby="repairMessage" hidden>
     <div class="card">
+      <img class="repair-icon" src="/logo.png" width="56" height="56" alt="" />
+      <p class="repair-kicker">Repair</p>
       <h2 id="repairTitle">The cached page looks incomplete</h2>
       <p id="repairMessage">Clearing WebKit browser data may fix the issue. This removes AppCache, cookies, and local storage for the current user.</p>
       <div class="actions">
@@ -324,9 +1496,15 @@
   var progressBar = document.getElementById('progressBar');
   var logContainer = document.getElementById('logContainer');
   var repairOverlay = document.getElementById('cacheCorruptOverlay');
+  var stepbar = document.getElementById('steps');
+  var meter = document.getElementById('meter');
   var logPos = 0;
   var logXhr = null;
   var logsStopped = false;
+
+  function setStage(stage) {
+    if (stepbar) stepbar.setAttribute('data-stage', stage);
+  }
 
   function setProgress(value) {
     progress.className = '';
@@ -391,6 +1569,7 @@
   function fail(message, offerRepair) {
     failed = true;
     stopLogs();
+    setStage('error');
     status.textContent = message;
     status.className = 'error';
     detail.textContent = '';
@@ -405,6 +1584,7 @@
     if (failed || cacheReady || installing) return;
     cacheReady = true;
     installing = true;
+    setStage('install');
     setProgress(100);
     status.textContent = 'Installing the NerdyNino tile...';
     detail.textContent = 'The offline cache is ready. Installing the tile and staging Payload Manager...';
@@ -422,6 +1602,7 @@
           window.localStorage.removeItem('nerdynino_exploit');
         } catch (error) { }
         stopLogs();
+        setStage('done');
         status.textContent = 'NerdyNino installed';
         status.className = 'success';
         progress.className = 'success';
@@ -453,6 +1634,8 @@
     detail.textContent = 'Supported ElNino firmwares: ' + SUPPORTED_FIRMWARES.join(', ') + '.';
     progress.hidden = true;
     percent.hidden = true;
+    if (meter) meter.hidden = true;
+    if (stepbar) stepbar.hidden = true;
     fetch('/exit').catch(function () { });
     return;
   }
@@ -461,12 +1644,15 @@
     status.textContent = 'This browser does not support offline AppCache.';
     detail.textContent = '';
     progress.hidden = true;
+    if (meter) meter.hidden = true;
+    if (stepbar) stepbar.hidden = true;
     return;
   }
 
   pollLogs();
   cache.addEventListener('downloading', function () {
     downloading = true;
+    setStage('cache');
     appendLog('[AppCache] Downloading offline content...\n');
   });
   cache.addEventListener('progress', function (event) {

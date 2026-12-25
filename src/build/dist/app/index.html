@@ -1,9 +1,468 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<title>NerdyNino v[[VERSION_PLACEHOLDER]]</title>
-<body style="background:#071522;color:#e8f3fb;font:24px sans-serif;margin:10%">
-<p id="status">Loading NerdyNino...</p>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070f" />
+  <title>NerdyNino v[[VERSION_PLACEHOLDER]]</title>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background: #05070f;
+      color: #eef2ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: #05070f;
+      background-image:
+        -webkit-radial-gradient(18% 6%, 62% 62%, rgba(124, 92, 255, 0.44) 0%, rgba(124, 92, 255, 0.16) 42%, rgba(124, 92, 255, 0) 74%),
+        -webkit-radial-gradient(86% 96%, 58% 58%, rgba(34, 211, 238, 0.3) 0%, rgba(34, 211, 238, 0.1) 44%, rgba(34, 211, 238, 0) 76%),
+        -webkit-radial-gradient(88% 6%, 38% 40%, rgba(244, 114, 182, 0.15) 0%, rgba(244, 114, 182, 0) 70%);
+      background-image:
+        radial-gradient(62% 62% at 18% 6%, rgba(124, 92, 255, 0.44) 0%, rgba(124, 92, 255, 0.16) 42%, rgba(124, 92, 255, 0) 74%),
+        radial-gradient(58% 58% at 86% 96%, rgba(34, 211, 238, 0.3) 0%, rgba(34, 211, 238, 0.1) 44%, rgba(34, 211, 238, 0) 76%),
+        radial-gradient(38% 40% at 88% 6%, rgba(244, 114, 182, 0.15) 0%, rgba(244, 114, 182, 0) 70%);
+    }
+
+    .bg-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        -webkit-linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        -webkit-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: -webkit-radial-gradient(50% 46%, 70% 70%, #000 0%, rgba(0, 0, 0, 0.7) 36%, rgba(0, 0, 0, 0) 78%);
+      mask-image: radial-gradient(70% 70% at 50% 46%, #000 0%, rgba(0, 0, 0, 0.7) 36%, rgba(0, 0, 0, 0) 78%);
+    }
+
+    .bg-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(165, 180, 252, 0.12);
+      -webkit-transform: rotate(-16deg);
+      transform: rotate(-16deg);
+    }
+
+    .bg-ring.ring-a {
+      width: 1560px;
+      height: 760px;
+      left: -220px;
+      top: 44%;
+    }
+
+    .bg-ring.ring-b {
+      width: 1100px;
+      height: 540px;
+      right: -340px;
+      top: 4%;
+      border-color: rgba(103, 232, 249, 0.11);
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 0 auto;
+      flex: 1 0 auto;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 720px;
+      padding: 40px 22px 26px;
+      text-align: center;
+    }
+
+    .mark-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 22px;
+    }
+
+    .mark-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 260px;
+      height: 260px;
+      margin: -130px 0 0 -130px;
+      border-radius: 50%;
+      background: -webkit-radial-gradient(circle, rgba(124, 92, 255, 0.42) 0%, rgba(34, 211, 238, 0.14) 45%, rgba(34, 211, 238, 0) 70%);
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.42) 0%, rgba(34, 211, 238, 0.14) 45%, rgba(34, 211, 238, 0) 70%);
+      -webkit-animation: glowPulse 3.2s ease-in-out infinite;
+      animation: glowPulse 3.2s ease-in-out infinite;
+    }
+
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 232px;
+      height: 96px;
+      margin: -48px 0 0 -116px;
+      border-radius: 50%;
+      border: 1px solid rgba(165, 180, 252, 0.22);
+      -webkit-transform: rotate(-22deg);
+      transform: rotate(-22deg);
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      width: 6px;
+      height: 6px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: #a5f3fc;
+      -webkit-box-shadow: 0 0 12px rgba(103, 232, 249, 0.95);
+      box-shadow: 0 0 12px rgba(103, 232, 249, 0.95);
+    }
+
+    .mark {
+      position: relative;
+      display: block;
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      -webkit-box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.07);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.07);
+    }
+
+    .eyebrow {
+      margin-bottom: 8px;
+      color: #a9b6f7;
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.2em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: #f6f8ff;
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .grad {
+      background: -webkit-linear-gradient(92deg, #c4b5fd 0%, #a78bfa 32%, #67e8f9 100%);
+      background: linear-gradient(92deg, #c4b5fd 0%, #a78bfa 32%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #a5f3fc;
+    }
+
+    .loader {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 11px;
+      margin-top: 30px;
+      min-height: 30px;
+    }
+
+    .spinner {
+      display: block;
+      -webkit-flex: none;
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.13);
+      border-top-color: #c4b5fd;
+      border-right-color: #67e8f9;
+      -webkit-animation: spin 0.9s linear infinite;
+      animation: spin 0.9s linear infinite;
+    }
+
+    #status {
+      color: #e8eeff;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    #status.error {
+      max-width: 34em;
+      color: #ffb1b1;
+      font-size: 15px;
+      font-weight: 550;
+      line-height: 1.55;
+    }
+
+    .hint {
+      margin-top: 9px;
+      color: #8492b5;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .bar {
+      position: relative;
+      width: 210px;
+      height: 3px;
+      margin-top: 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 100%;
+      border-radius: 999px;
+      background: -webkit-linear-gradient(90deg, #8b5cf6 0%, #6366f1 40%, #22d3ee 100%);
+      background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 40%, #22d3ee 100%);
+      -webkit-animation: sweep 1.5s ease-in-out infinite;
+      animation: sweep 1.5s ease-in-out infinite;
+    }
+
+    .foot {
+      position: relative;
+      z-index: 1;
+      -webkit-flex: none;
+      flex: none;
+      padding: 0 16px 18px;
+      color: #7583a6;
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .foot-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 4px 9px;
+    }
+
+    .foot a {
+      color: #b9c5e4;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 1px;
+    }
+
+    .foot a:hover {
+      color: #ffffff;
+      border-color: #67e8f9;
+    }
+
+    .foot a:focus {
+      outline: 2px solid #67e8f9;
+      outline-offset: 2px;
+    }
+
+    .foot .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #4c5a7c;
+    }
+
+    .foot-brand {
+      color: #d9e2fa;
+      font-size: 11.5px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .foot-credits {
+      margin-top: 3px;
+      color: #5c6988;
+      font-size: 10px;
+    }
+
+    @-webkit-keyframes spin {
+      from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+      to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+    }
+
+    @keyframes spin {
+      from { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+      to { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+    }
+
+    @-webkit-keyframes sweep {
+      0% { left: -45%; }
+      100% { left: 100%; }
+    }
+
+    @keyframes sweep {
+      0% { left: -45%; }
+      100% { left: 100%; }
+    }
+
+    @-webkit-keyframes glowPulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    @media (max-width: 560px) {
+      .mark-wrap,
+      .mark {
+        width: 92px;
+        height: 92px;
+      }
+
+      .mark {
+        border-radius: 23px;
+      }
+
+      .mark-wrap {
+        margin-bottom: 18px;
+      }
+
+      .orbit {
+        width: 196px;
+        height: 82px;
+        margin: -41px 0 0 -98px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      #status {
+        font-size: 16px;
+      }
+
+      .foot-credits {
+        font-size: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner,
+      .bar::after,
+      .mark-glow {
+        -webkit-animation: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-ring ring-a"></div>
+    <div class="bg-ring ring-b"></div>
+  </div>
+
+  <main class="screen">
+    <div class="mark-wrap">
+      <span class="mark-glow" aria-hidden="true"></span>
+      <span class="orbit" aria-hidden="true"></span>
+      <img class="mark" src="../logo.png" width="112" height="112" alt="NerdyNino" />
+    </div>
+    <p class="eyebrow">ElNino offline autoloader for PS5</p>
+    <h1>Nerdy<span class="grad">Nino</span></h1>
+    <div class="loader">
+      <span class="spinner" id="spinner" aria-hidden="true"></span>
+      <span id="status" role="status" aria-live="polite">Preparing NerdyNino&hellip;</span>
+    </div>
+    <p class="hint" id="hint">Opening the cached ElNino page&hellip;</p>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-row">
+      <span class="foot-brand">Nerdy<span class="grad">Nino</span></span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>Made by <a href="https://github.com/Nerdykidtech" target="_blank" rel="noopener">NerdyKidTech</a></span>
+      <span class="dot" aria-hidden="true"></span>
+      <a href="https://github.com/Nerdykidtech/NerdyNino" target="_blank" rel="noopener">NerdyNino on GitHub &#8599;</a>
+      <span class="dot" aria-hidden="true"></span>
+      <span>v[[VERSION_PLACEHOLDER]]</span>
+    </div>
+    <div class="foot-credits">ElNino by BreadJS, Ascend &amp; GK1899 &middot; Installer based on itsPLK&rsquo;s WebKit Autoloader (GPL-3.0)</div>
+  </footer>
+
 <script>
 (function () {
   var version = '[[VERSION_PLACEHOLDER]]';
@@ -18,6 +477,13 @@
   }).catch(function () {
     document.getElementById('status').textContent =
       'Offline cache incomplete. Run the NerdyNino installer again from the jailbroken menu.';
+    document.getElementById('status').className = 'error';
+    var spinner = document.getElementById('spinner');
+    var hint = document.getElementById('hint');
+    var bar = document.getElementById('bar');
+    if (spinner) spinner.hidden = true;
+    if (hint) hint.hidden = true;
+    if (bar) bar.hidden = true;
   });
 })();
 </script>
