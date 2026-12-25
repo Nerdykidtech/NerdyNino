@@ -14,6 +14,7 @@
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20GPL--3.0-blue?style=for-the-badge)](#-credits--license)
 [![by NerdyKidTech](https://img.shields.io/badge/by-NerdyKidTech-8b5cf6?style=for-the-badge&logo=github)](https://github.com/Nerdykidtech)
 [![GitHub repo](https://img.shields.io/badge/GitHub-Nerdykidtech%2FNerdyNino-181717?style=for-the-badge&logo=github)](https://github.com/Nerdykidtech/NerdyNino)
+[![Latest release](https://img.shields.io/github/v/release/Nerdykidtech/NerdyNino?style=for-the-badge&color=8b5cf6)](https://github.com/Nerdykidtech/NerdyNino/releases/latest)
 
 </div>
 
@@ -94,6 +95,10 @@ Also: [loading screen](src/screenshots/pointer-1280x720.png) · [install success
 ---
 
 ## 🚀 Install (one time)
+
+### Download
+
+Grab **`nerdynino-installer.elf`** from the [latest release](https://github.com/Nerdykidtech/NerdyNino/releases/latest) — or build it from `src/` (`./build.sh`).
 
 ### Prerequisites
 
