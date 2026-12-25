@@ -54,20 +54,19 @@ After that, every boot is just:
 
 <table>
 <tr>
-<td width="50%"><img src="src/screenshots/installer-1280x720.png" alt="NerdyNino installer, caching the ElNino chain"></td>
-<td width="50%"><img src="src/screenshots/chain-success-1280x720.png" alt="Cached ElNino chain page inside NerdyNino"></td>
+<td width="50%"><img src="src/screenshots/chain-initial-1280x720.png" alt="Cached ElNino chain page inside NerdyNino"></td>
+<td width="50%"><img src="src/screenshots/pointer-1280x720.png" alt="NerdyNino loading screen"></td>
 </tr>
 <tr>
-<td align="center"><sub><b>Installer</b> — caches the chain, stages Payload Manager, installs the tile</sub></td>
-<td align="center"><sub><b>Cached ElNino page</b> — offline log console + Payload Manager handover</sub></td>
+<td align="center"><sub><b>Cached ElNino page</b> — offline log console</sub></td>
+<td align="center"><sub><b>Loading screen</b> — the cached pointer page</sub></td>
 </tr>
 </table>
 
-Also: [loading screen](src/screenshots/pointer-1280x720.png) · [install success](src/screenshots/installer-success-1280x720.png) ·
-[brand sheet](assets/brand-sheet.png) · [all screenshots](src/screenshots/README.md).
+Also: [brand sheet](assets/brand-sheet.png) · [all screenshots](src/screenshots/README.md).
 
-> UI previews rendered in headless Chrome at the PS5 browser size (1280×720); install
-> states are simulated (Chrome has no AppCache) and the chain log is sample output — not
+> UI previews rendered in headless Chrome at the PS5 browser size (1280×720); the live
+> installer AppCache state machine was exercised with a mocked `applicationCache` — not
 > hardware captures. The brand is a gradient **N** monogram on a midnight aurora tile:
 > source [`assets/icon.svg`](assets/icon.svg) → `icon0.png` (512×512), `logo.png` (256×256),
 > [`assets/social-preview.png`](assets/social-preview.png) (1280×640). Editable
@@ -168,10 +167,6 @@ Grab **`nerdynino-installer.elf`** from the [latest release](https://github.com/
 - **Autoload** — after the chain succeeds the page fetches
   `http://127.0.0.1:9021/data/nerdynino/pldmgr_v0.6.6.elf?pipe=0`; elfldr reads the local
   file and spawns it (the same trick Dump Forge uses), then the page waits for `:8084`.
-- **HydraPS5 autoload** — the standalone HydraPS5 payload (`hydraps5.elf`) is looked up as a
-  best-effort candidate in `/data/nerdynino/hydraps5.elf`, `/data/hydraps5/hydraps5.elf`,
-  `/data/pldmgr/payloads/local/hydraps5/hydraps5.elf` — one tile launch brings up
-  **Payload Manager (:8084) + HydraPS5 (:8090)**.
 
 ---
 
@@ -193,13 +188,12 @@ assets/                             brand: icon.svg, icon0.png, logo.png,
 
 | File | Size | MD5 | SHA-256 |
 |---|---:|---|---|
-| `installer/nerdynino-installer.elf` | 3,687,680 | `6505ae3d36c72a3fac67c8a33515c48e` | `bf822db57d36c4833acc2af379a55ed17e3d3011e9ad5ba6b921affedf0403dc` |
+| `installer/nerdynino-installer.elf` | 3,671,296 | `2d5eb42042d6823f61cfaeca325c791c` | `ded9b55e1323b8ae425b575a79e60527e150a518ecdc103173ec5f366caefb66` |
 
-Build **v1.0.0**, built **2026-12-25 03:27:08 UTC** — the UI/branding refresh. It keeps the
-same installer logic, 32-entry AppCache and ElNino chain files as the 14.40 hardware-tested
-build (2026-12-24 23:01:35 UTC, md5 `694c42a49c88b54729aee0e4993c6dc6`); only the installer
-page, pointer page, cached-chain-page skin, GitHub links and tile/logo artwork changed.
-The refresh build has not been re-run on a console yet — re-run the installer from the
+Build **v1.0.0**, built **2026-12-25 03:50:32 UTC** — the UI/branding refresh with
+**optional third-party payload autoload removed**: the autoload is just the offline ElNino chain → Payload
+Manager (`/data/nerdynino/pldmgr_v0.6.6.elf`). Same installer logic, 32-entry AppCache and
+ElNino chain files as the 14.40 hardware-tested build. Re-run the installer from the
 jailbroken menu to refresh the cached page + tile. See
 [`src/README.md`](src/README.md) for the detailed build notes and hardware evidence.
 
@@ -217,7 +211,6 @@ jailbroken menu to refresh the cached page + tile. See
 - **ps5-payload-sdk** / **elfldr** — **John Törnblom** and the ps5-payload-dev contributors.
 - **Dump Forge** — the launch-on-open local-file elfldr pattern this reuses.
 - **Payload Manager** — itsPLK (v0.6.6, unmodified).
-- **HydraPS5** standalone payload — hydra-pkg (optional autoload candidate).
 
 ---
 

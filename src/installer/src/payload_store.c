@@ -89,8 +89,7 @@ int installer_stage_payloads(void) {
     int n = snprintf(stamp, sizeof(stamp),
                      "NerdyNino payload staging\n"
                      "installer: v%s (built %s)\n"
-                     "payload: %s (%u bytes)\n"
-                     "optional: /data/nerdynino/hydraps5.elf or /data/hydraps5/hydraps5.elf\n",
+                     "payload: %s (%u bytes)\n",
                      ALDR_FULL_VERSION, ALDR_BUILD_TIME, ALDR_PAYLOAD_PATH, (unsigned)size);
     FILE *mf = fopen(ALDR_STAMP_PATH, "w");
     if (mf) {

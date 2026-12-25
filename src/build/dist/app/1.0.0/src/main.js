@@ -148,43 +148,17 @@ async function main() {
     set_status('Jailbroken — loading Payload Manager');
     const outcome = await autoload_staged_payloads();
     if (outcome.ok) {
-      const isHydra = outcome.path.indexOf('hydra') !== -1;
-      const port = isHydra ? 8090 : PAYLOAD_MANAGER_PORT;
-      const label = isHydra ? 'HydraPS5' : 'Payload Manager';
       logger.info(`elfldr accepted ${outcome.path}${outcome.timed_out ? ' (socket still open while the payload starts)' : ''}.`);
-      logger.info(`Waiting for ${label} on http://127.0.0.1:${port}/ …`);
-      set_status(`Jailbroken — ${label} starting`);
-      const up = await wait_for_local_http('http://127.0.0.1:' + port + '/', 30000);
+      logger.info(`Waiting for Payload Manager on http://127.0.0.1:${PAYLOAD_MANAGER_PORT}/ …`);
+      set_status('Jailbroken — Payload Manager starting');
+      const up = await wait_for_local_http('http://127.0.0.1:' + PAYLOAD_MANAGER_PORT + '/', 30000);
       if (up) {
-        logger.info(`${label} is ready: http://<PS5-IP>:${port}/ (or http://127.0.0.1:${port}/ on the console).`);
-        if (isHydra) logger.info('The HydraPS5 tile (HYDR00001) is installed by the payload itself; launch it like any other tile.');
-        else logger.info('Add payloads in Payload Manager; they are stored on the console and survive reboot.');
-        set_status(`Jailbroken — ${label} ready`);
-        show_payload_link(port, label);
-        if (!isHydra) {
-          // Optional second payload: if hydraps5.elf was dropped in one of the
-          // staged locations (e.g. by the Hydra payload's own self-copy, or via
-          // Dump Forge's file explorer) start it too. Absence is not an error.
-          try {
-            const hydro = await autoload_optional_hydra();
-            if (hydro.ok) {
-              logger.info(`elfldr accepted ${hydro.path} — waiting for HydraPS5 on http://127.0.0.1:8090/ …`);
-              const hup = await wait_for_local_http('http://127.0.0.1:8090/', 30000);
-              if (hup) {
-                logger.info('HydraPS5 is up at http://<PS5-IP>:8090/ (its HYDR00001 tile is installed by the payload).');
-                show_payload_link(8090, 'HydraPS5');
-              } else {
-                logger.info('HydraPS5 was handed to elfldr but :8090 is not answering yet — check again in a few seconds.');
-              }
-            } else {
-              logger.info('Optional HydraPS5 payload not present in /data/nerdynino or /data/hydraps5 — skipped.');
-            }
-          } catch (e) {
-            logger.info('Optional HydraPS5 autoload skipped: ' + ((e && e.message) || e));
-          }
-        }
+        logger.info(`Payload Manager is ready: http://<PS5-IP>:${PAYLOAD_MANAGER_PORT}/ (or http://127.0.0.1:${PAYLOAD_MANAGER_PORT}/ on the console).`);
+        logger.info('Add payloads in Payload Manager; they are stored on the console and survive reboot.');
+        set_status('Jailbroken — Payload Manager ready');
+        show_payload_link(PAYLOAD_MANAGER_PORT, 'Payload Manager');
       } else {
-        logger.info(`elfldr took the ELF but :${port} is not answering yet. Give it a few seconds, then open http://<PS5-IP>:${port}/ from your computer.`);
+        logger.info(`elfldr took the ELF but :${PAYLOAD_MANAGER_PORT} is not answering yet. Give it a few seconds, then open http://<PS5-IP>:${PAYLOAD_MANAGER_PORT}/ from your computer.`);
         set_status('Jailbroken — elfldr running');
       }
     } else {
@@ -196,6 +170,7 @@ async function main() {
     logger.error(`pldmgr autoload: ${(e && e.message) || e}`);
   }
 }
+
 //#endregion
 
 //#region Offline payload autoload (elfldr local-file launch)
@@ -206,21 +181,11 @@ async function main() {
 // PC / DNS / AppCache access is needed by elfldr.
 const ELFLDR_BASE = 'http://127.0.0.1:9021';
 const PAYLOAD_MANAGER_PORT = 8084;
-// Payload Manager is staged by the installer. hydraps5.elf is optional: if it
-// exists in /data/nerdynino (or /data/hydraps5) it is tried only after
-// Payload Manager is found missing. Candidates are probed in order; an
-// "Error reading" reply from elfldr means that path is not on disk.
-const HYDRA_CANDIDATES = [
-  '/data/nerdynino/hydraps5.elf',
-  '/data/hydraps5/hydraps5.elf',
-  // pldmgr v0.6.6 "Upload ELF Payload" stores local uploads in a slot under
-  // /data/pldmgr/payloads/local/<key>/ — uploading hydraps5.elf there yields
-  // this path (slot key = filename without .elf).
-  '/data/pldmgr/payloads/local/hydraps5/hydraps5.elf',
-];
+// Payload Manager is staged by the installer at this path (the elfldr
+// local-file launch reads it from the console's own disk).
 const AUTOLOAD_CANDIDATES = [
   '/data/nerdynino/pldmgr_v0.6.6.elf',
-].concat(HYDRA_CANDIDATES);
+];
 
 // Like Dump Forge's fetchText helper: resolves {headers:true} if the response
 // headers arrived but the body never ended before the deadline (elfldr can
@@ -293,27 +258,6 @@ async function autoload_staged_payloads() {
     await new Promise((resolve) => setTimeout(resolve, 600));
   }
   return { ok: false, reason: 'elfldr did not answer on 127.0.0.1:9021 within 20s (' + lastError + ')' };
-}
-
-// Best-effort optional HydraPS5 start once Payload Manager is up. Each
-// candidate is probed with the same elfldr local-file GET; "Error reading"
-// simply means that file is not staged. Never surfaces an error banner.
-async function autoload_optional_hydra() {
-  for (let i = 0; i < HYDRA_CANDIDATES.length; i++) {
-    const path = HYDRA_CANDIDATES[i];
-    const nonce = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    const url = ELFLDR_BASE + path + '?pipe=0&n=' + nonce;
-    logger.info(`elfldr (optional) ← ${path}`);
-    const r = await elfldr_get(url, 15000);
-    if (!r.headers) return { ok: false };
-    if (r.timed_out) return { ok: true, path: path, timed_out: true };
-    if (r.status !== 200) continue;
-    const text = typeof r.text === 'string' ? r.text : '';
-    if (text.indexOf('Error reading') !== -1) continue;
-    if (text.indexOf('Error spawning') !== -1) { logger.info(`elfldr could not spawn ${path}`); continue; }
-    return { ok: true, path: path, timed_out: false };
-  }
-  return { ok: false };
 }
 
 async function wait_for_local_http(url, ms) {

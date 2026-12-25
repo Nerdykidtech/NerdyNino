@@ -80,8 +80,6 @@ def main():
         fail("old ?uri= autoload path still present in main.js")
     if "/data/nerdynino/pldmgr_v0.6.6.elf" not in main_js:
         fail("local Payload Manager path missing from main.js")
-    if "/data/nerdynino/hydraps5.elf" not in main_js or "/data/hydraps5/hydraps5.elf" not in main_js:
-        fail("Hydra autoload candidates missing from main.js")
     if "new Worker('/hb.js')" not in open(os.path.join(APP, "src", "webkit", "fontranges-entry.js")).read():
         fail("expected /hb.js Worker reference not found (hb.js stub may be unnecessary now)")
     if "/hb.js" not in cache:
