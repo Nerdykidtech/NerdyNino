@@ -246,10 +246,9 @@ same ElNino chain — anything ElNino does to the console is what this does.
 
 ## 🤖 AI disclosure
 
-Parts of NerdyNino were developed with the help of an **AI coding assistant**
-(DeepSeek Harness agent): a large share of the installer / AppCache glue, the UI, the
-build scripts and this README — working under **NerdyKidTech**'s direction and tested on a
-retail 14.40 PS5.
+Parts of NerdyNino were developed with the help of **AI coding assistance**: a large share
+of the installer / AppCache glue, the UI, the build scripts and this README — working
+under **NerdyKidTech**'s direction and tested on a retail 14.40 PS5.
 
 The exploit itself is not AI work: the **ElNino** chain is by **BreadJS, Ascend, GK1899**
 (with **sidharthify**'s 14.40 support), and the autoloader base
